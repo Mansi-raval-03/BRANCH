@@ -1,0 +1,43 @@
+﻿@model List<MR_Practical_Test.Models.Hostel_Management_Model>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Index</h2>
+
+
+<form method="get" asp-action="Index">
+    <input type="number" name="roomNo" value="@ViewBag.SelectedRoomNo" placeholder="Enter Room Number" />
+    <button type="submit">Search</button>
+</form>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>AllocationId</th>
+            <th>StudentId</th>
+            <th>HostelName</th>
+            <th>RoomNo</th>
+            <th>BedNo</th>
+            <th>AllocationDate</th>
+            <th>IsActive</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.AllocationId</td>
+                <td>@item.StudentId</td>
+                <td>@item.HostelName</td>
+                <td>@item.RoomNo</td>
+                <td>@item.BedNo</td>
+                <td>@item.AllocationDate.ToShortDateString()</td>
+                <td>@(item.IsActive ? "Yes" : "No")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+

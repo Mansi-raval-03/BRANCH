@@ -1,0 +1,28 @@
+﻿@model List<MR_Practical_Test.Models.Hostel_Management_Model>
+
+@{
+    ViewBag.Title = "RoomListing";
+}
+
+<h2>RoomListing</h2>
+
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>Hotel Name</th>
+            <th>Room Number</th>
+            <th>Total Number of Students</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.HotelName</td>
+                <td>@item.RoomNumber</td>
+                <td>@item.TotalStudents</td>
+            </tr>
+        }
+    </tbody>
+</table>
